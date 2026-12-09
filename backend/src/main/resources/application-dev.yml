@@ -1,0 +1,25 @@
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    url: jdbc:mysql://localhost:3306/folkbridge?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: folkbridge
+    password: folkbridge
+  flyway:
+    enabled: true
+
+server:
+  port: 8080
+
+folkbridge:
+  cors:
+    allowed-origin: http://localhost:5173
+
+jwt:
+  secret: folkbridge-dev-secret-change-me-in-production-min-32-chars
+  expiration-ms: 86400000
+
+logging:
+  level:
+    com.folkbridge: DEBUG

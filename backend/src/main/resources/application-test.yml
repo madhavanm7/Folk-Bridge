@@ -1,0 +1,43 @@
+spring:
+  config:
+    activate:
+      on-profile: test
+  # Testcontainers MySQL (via @ServiceConnection) overrides the datasource at runtime.
+  # Fallback for pure slice tests that do not start a container.
+  datasource:
+    url: jdbc:h2:mem:folkbridge;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: none
+    database-platform: org.hibernate.dialect.MySQLDialect
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 0
+
+folkbridge:
+  cors:
+    allowed-origin: http://localhost:5173
+  recommendation:
+    default-radius-km: 50
+    max-radius-km: 300
+    default-page-size: 20
+    max-page-size: 50
+    weights:
+      distance: 0.5
+      experience: 0.3
+      group: 0.2
+    experience-cap-years: 10
+
+jwt:
+  secret: test-secret-key-for-testing-only-minimum-32-chars-long
+  expiration-ms: 3600000
+
+logging:
+  level:
+    com.folkbridge: DEBUG

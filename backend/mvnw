@@ -1,0 +1,22 @@
+#!/usr/bin/env sh
+# ======================================================================
+# FolkBridge Maven Wrapper
+# Delegates to the system 'mvn' when the wrapper jar is unavailable.
+# ======================================================================
+set -e
+
+if [ -n "$JAVA_HOME" ]; then
+  JAVA="$JAVA_HOME/bin/java"
+else
+  JAVA=java
+fi
+
+BASE_DIR=$(cd "$(dirname "$0")" && pwd)
+WRAPPER_JAR="$BASE_DIR/.mvn/wrapper/maven-wrapper.jar"
+
+if [ -f "$WRAPPER_JAR" ]; then
+  exec "$JAVA" -jar "$WRAPPER_JAR" "$@"
+else
+  echo "maven-wrapper.jar not found; delegating to system 'mvn'" >&2
+  exec mvn "$@"
+fi
